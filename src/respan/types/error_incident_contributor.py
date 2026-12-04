@@ -14,7 +14,7 @@ class ErrorIncidentContributor(UniversalBaseModel):
     """
 
     title: str
-    error_class: str
+    error_code: str
     provider: str
     model: str = pydantic.Field()
     """

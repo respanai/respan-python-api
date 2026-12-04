@@ -95,7 +95,7 @@ if typing.TYPE_CHECKING:
     from .error_breakdown_group import ErrorBreakdownGroup
     from .error_breakdown_group_by import ErrorBreakdownGroupBy
     from .error_breakdown_group_group_value import ErrorBreakdownGroupGroupValue
-    from .error_class import ErrorClass
+    from .error_code import ErrorCode
     from .error_fault_domain import ErrorFaultDomain
     from .error_group import ErrorGroup
     from .error_group_detail import ErrorGroupDetail
@@ -104,7 +104,6 @@ if typing.TYPE_CHECKING:
     from .error_group_filter_condition_value import ErrorGroupFilterConditionValue
     from .error_group_filter_condition_value_two_item import ErrorGroupFilterConditionValueTwoItem
     from .error_group_filters import ErrorGroupFilters
-    from .error_group_level import ErrorGroupLevel
     from .error_group_list import ErrorGroupList
     from .error_group_occurrence import ErrorGroupOccurrence
     from .error_group_resolution import ErrorGroupResolution
@@ -342,7 +341,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ErrorBreakdownGroup": ".error_breakdown_group",
     "ErrorBreakdownGroupBy": ".error_breakdown_group_by",
     "ErrorBreakdownGroupGroupValue": ".error_breakdown_group_group_value",
-    "ErrorClass": ".error_class",
+    "ErrorCode": ".error_code",
     "ErrorFaultDomain": ".error_fault_domain",
     "ErrorGroup": ".error_group",
     "ErrorGroupDetail": ".error_group_detail",
@@ -351,7 +350,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ErrorGroupFilterConditionValue": ".error_group_filter_condition_value",
     "ErrorGroupFilterConditionValueTwoItem": ".error_group_filter_condition_value_two_item",
     "ErrorGroupFilters": ".error_group_filters",
-    "ErrorGroupLevel": ".error_group_level",
     "ErrorGroupList": ".error_group_list",
     "ErrorGroupOccurrence": ".error_group_occurrence",
     "ErrorGroupResolution": ".error_group_resolution",
@@ -601,7 +599,7 @@ __all__ = [
     "ErrorBreakdownGroup",
     "ErrorBreakdownGroupBy",
     "ErrorBreakdownGroupGroupValue",
-    "ErrorClass",
+    "ErrorCode",
     "ErrorFaultDomain",
     "ErrorGroup",
     "ErrorGroupDetail",
@@ -610,7 +608,6 @@ __all__ = [
     "ErrorGroupFilterConditionValue",
     "ErrorGroupFilterConditionValueTwoItem",
     "ErrorGroupFilters",
-    "ErrorGroupLevel",
     "ErrorGroupList",
     "ErrorGroupOccurrence",
     "ErrorGroupResolution",

@@ -11,7 +11,7 @@ from .error_group_filter_condition_value import ErrorGroupFilterConditionValue
 class ErrorGroupFilterCondition(UniversalBaseModel):
     operator: typing.Optional[ErrorGroupFilterConditionOperator] = pydantic.Field(default=None)
     """
-    `""` (is any of), `not` (is none of), `in`, `empty` or `not_empty`. Allowed operators per key: `error_class` and `fault_domain` take `""`, `not`, `in`; `provider_id` takes `""`, `not`, `empty`, `not_empty`; `status_code` takes `""`, `not`.
+    `""` (is any of), `not` (is none of), `in`, `empty` or `not_empty`. Allowed operators per key: `error_code` and `fault_domain` take `""`, `not`, `in`; `provider_id` takes `""`, `not`, `empty`, `not_empty`; `status_code` takes `""`, `not`.
     """
 
     value: typing.Optional[ErrorGroupFilterConditionValue] = pydantic.Field(default=None)

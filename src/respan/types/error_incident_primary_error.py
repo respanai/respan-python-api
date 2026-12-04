@@ -7,7 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ErrorIncidentPrimaryError(UniversalBaseModel):
-    error_class: str
+    error_code: str
     fingerprint: typing.Optional[str] = None
 
     if IS_PYDANTIC_V2:

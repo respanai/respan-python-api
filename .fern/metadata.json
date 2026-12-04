@@ -5,6 +5,6 @@
   "generatorConfig": {
     "client_class_name": "RespanClient"
   },
-  "originGitCommit": "ca1ab266f5bcd41a1ebf7fde9202fe0cfbdbd5c2",
+  "originGitCommit": "6aa0ca4667db375a76f8bbfd8a97ec8b604fd74d",
   "sdkVersion": "0.1.50"
 }

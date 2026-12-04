@@ -7,7 +7,7 @@ ErrorTimeSeriesRequestGroupBy = typing.Union[
         "customer_identifier",
         "deployment_name",
         "endpoint",
-        "error_class",
+        "error_code",
         "fault_domain",
         "issue",
         "model",

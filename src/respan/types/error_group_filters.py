@@ -9,10 +9,10 @@ from .error_group_filter_condition import ErrorGroupFilterCondition
 
 class ErrorGroupFilters(UniversalBaseModel):
     """
-    Narrow the errors with the same filter shape as the Logs filter bar. Only these four keys are accepted; any other key is a 400.
+    Narrow the errors with the same filter shape as the Logs filter bar. Only these four keys are accepted; any other key is a 400. The retired `error_class` key is still read as its error codes: use `error_code`.
     """
 
-    error_class: typing.Optional[ErrorGroupFilterCondition] = None
+    error_code: typing.Optional[ErrorGroupFilterCondition] = None
     fault_domain: typing.Optional[ErrorGroupFilterCondition] = None
     provider_id: typing.Optional[ErrorGroupFilterCondition] = None
     status_code: typing.Optional[ErrorGroupFilterCondition] = None

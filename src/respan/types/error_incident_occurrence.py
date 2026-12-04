@@ -18,7 +18,7 @@ class ErrorIncidentOccurrence(UniversalBaseModel):
     """
 
     fingerprint: str
-    error_class: str
+    error_code: str
     provider: str
     model: str
     endpoint: str

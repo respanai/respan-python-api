@@ -16,7 +16,7 @@ from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..types.error_breakdown import ErrorBreakdown
-from ..types.error_class import ErrorClass
+from ..types.error_code import ErrorCode
 from ..types.error_group_detail import ErrorGroupDetail
 from ..types.error_group_filters import ErrorGroupFilters
 from ..types.error_group_list import ErrorGroupList
@@ -44,7 +44,7 @@ class RawErrorGroupsClient:
         start_time: typing.Optional[dt.datetime] = OMIT,
         end_time: typing.Optional[dt.datetime] = OMIT,
         environment: typing.Optional[str] = OMIT,
-        error_class: typing.Optional[ErrorClass] = OMIT,
+        error_code: typing.Optional[ErrorCode] = OMIT,
         fault_domain: typing.Optional[ErrorGroupListRequestFaultDomain] = OMIT,
         provider: typing.Optional[str] = OMIT,
         status: typing.Optional[int] = OMIT,
@@ -65,8 +65,8 @@ class RawErrorGroupsClient:
         environment : typing.Optional[str]
             Only count spans from this environment, such as `prod` or `test`. Omit it to include every environment.
 
-        error_class : typing.Optional[ErrorClass]
-            Only this error class. For several values or `is not`, use `filters`.
+        error_code : typing.Optional[ErrorCode]
+            Only this error code. For several values or `is not`, use `filters`.
 
         fault_domain : typing.Optional[ErrorGroupListRequestFaultDomain]
             Only errors with this fault. `none` selects client cancellations.
@@ -94,7 +94,7 @@ class RawErrorGroupsClient:
                 "start_time": start_time,
                 "end_time": end_time,
                 "environment": environment,
-                "error_class": error_class,
+                "error_code": error_code,
                 "fault_domain": fault_domain,
                 "provider": provider,
                 "status": status,
@@ -164,7 +164,7 @@ class RawErrorGroupsClient:
         environment: typing.Optional[str] = OMIT,
         granularity: typing.Optional[ErrorTimeSeriesRequestGranularity] = OMIT,
         group_by: typing.Optional[ErrorTimeSeriesRequestGroupBy] = OMIT,
-        error_class: typing.Optional[ErrorClass] = OMIT,
+        error_code: typing.Optional[ErrorCode] = OMIT,
         fault_domain: typing.Optional[ErrorTimeSeriesRequestFaultDomain] = OMIT,
         provider: typing.Optional[str] = OMIT,
         status: typing.Optional[int] = OMIT,
@@ -172,7 +172,7 @@ class RawErrorGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ErrorTimeSeries]:
         """
-        Returns failed spans per time bucket, split by a field such as error class, provider or error group. Reads spans directly, so range edges are exact.
+        Returns failed spans per time bucket, split by a field such as error code, provider or error group. Reads spans directly, so range edges are exact.
 
         Parameters
         ----------
@@ -191,8 +191,8 @@ class RawErrorGroupsClient:
         group_by : typing.Optional[ErrorTimeSeriesRequestGroupBy]
             Field to group by. `issue` groups by error group fingerprint, `provider` by provider ID, and `status` by HTTP status code.
 
-        error_class : typing.Optional[ErrorClass]
-            Only this error class. For several values or `is not`, use `filters`.
+        error_code : typing.Optional[ErrorCode]
+            Only this error code. For several values or `is not`, use `filters`.
 
         fault_domain : typing.Optional[ErrorTimeSeriesRequestFaultDomain]
             Only errors with this fault. `none` selects client cancellations.
@@ -222,7 +222,7 @@ class RawErrorGroupsClient:
                 "environment": environment,
                 "granularity": granularity,
                 "group_by": group_by,
-                "error_class": error_class,
+                "error_code": error_code,
                 "fault_domain": fault_domain,
                 "provider": provider,
                 "status": status,
@@ -292,7 +292,7 @@ class RawErrorGroupsClient:
         end_time: typing.Optional[dt.datetime] = OMIT,
         environment: typing.Optional[str] = OMIT,
         limit: typing.Optional[int] = OMIT,
-        error_class: typing.Optional[ErrorClass] = OMIT,
+        error_code: typing.Optional[ErrorCode] = OMIT,
         fault_domain: typing.Optional[ErrorBreakdownRequestFaultDomain] = OMIT,
         provider: typing.Optional[str] = OMIT,
         status: typing.Optional[int] = OMIT,
@@ -300,7 +300,7 @@ class RawErrorGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ErrorBreakdown]:
         """
-        Splits failed spans by a field, such as model or customer. The signals panel narrows by a group's `error_class`, `provider` and `status` for its "Errors by model" and "Errors by customer" splits; groups that differ only by endpoint count together.
+        Splits failed spans by a field, such as model or customer. The signals panel narrows by a group's `error_code`, `provider` and `status` for its "Errors by model" and "Errors by customer" splits; groups that differ only by endpoint count together.
 
         Parameters
         ----------
@@ -319,8 +319,8 @@ class RawErrorGroupsClient:
         limit : typing.Optional[int]
             Maximum groups to return. Values above 100 are capped at 100.
 
-        error_class : typing.Optional[ErrorClass]
-            Only this error class. For several values or `is not`, use `filters`.
+        error_code : typing.Optional[ErrorCode]
+            Only this error code. For several values or `is not`, use `filters`.
 
         fault_domain : typing.Optional[ErrorBreakdownRequestFaultDomain]
             Only errors with this fault. `none` selects client cancellations.
@@ -350,7 +350,7 @@ class RawErrorGroupsClient:
                 "end_time": end_time,
                 "environment": environment,
                 "limit": limit,
-                "error_class": error_class,
+                "error_code": error_code,
                 "fault_domain": fault_domain,
                 "provider": provider,
                 "status": status,
@@ -428,7 +428,7 @@ class RawErrorGroupsClient:
         Parameters
         ----------
         fingerprint : str
-            Error group fingerprint from List error groups: 16 uppercase hex characters, case-sensitive.
+            Error group fingerprint from List error groups: an uppercase hex string of up to 16 characters, case-sensitive.
 
         start_time : typing.Optional[dt.datetime]
             Start of the range, ISO 8601. A time without an offset is read as UTC. Defaults to 7 days ago, which is also used if the value can't be parsed.
@@ -521,12 +521,12 @@ class RawErrorGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ErrorGroupResolution]:
         """
-        Sets an error group's triage state to `resolved`, `ignored` or `unresolved`. The state is saved per organization and fingerprint, and List error groups returns it as `resolution`.
+        Sets an error group's triage state to `resolved`, `ignored` or `unresolved`. The state is saved per project and fingerprint, and List error groups returns it as `resolution`.
 
         Parameters
         ----------
         fingerprint : str
-            Error group fingerprint from List error groups: 16 uppercase hex characters, case-sensitive.
+            Error group fingerprint from List error groups: an uppercase hex string of up to 16 characters, case-sensitive.
 
         status : ErrorResolutionStatus
             `resolved`, `ignored`, or `unresolved` to reopen.
@@ -610,7 +610,7 @@ class AsyncRawErrorGroupsClient:
         start_time: typing.Optional[dt.datetime] = OMIT,
         end_time: typing.Optional[dt.datetime] = OMIT,
         environment: typing.Optional[str] = OMIT,
-        error_class: typing.Optional[ErrorClass] = OMIT,
+        error_code: typing.Optional[ErrorCode] = OMIT,
         fault_domain: typing.Optional[ErrorGroupListRequestFaultDomain] = OMIT,
         provider: typing.Optional[str] = OMIT,
         status: typing.Optional[int] = OMIT,
@@ -631,8 +631,8 @@ class AsyncRawErrorGroupsClient:
         environment : typing.Optional[str]
             Only count spans from this environment, such as `prod` or `test`. Omit it to include every environment.
 
-        error_class : typing.Optional[ErrorClass]
-            Only this error class. For several values or `is not`, use `filters`.
+        error_code : typing.Optional[ErrorCode]
+            Only this error code. For several values or `is not`, use `filters`.
 
         fault_domain : typing.Optional[ErrorGroupListRequestFaultDomain]
             Only errors with this fault. `none` selects client cancellations.
@@ -660,7 +660,7 @@ class AsyncRawErrorGroupsClient:
                 "start_time": start_time,
                 "end_time": end_time,
                 "environment": environment,
-                "error_class": error_class,
+                "error_code": error_code,
                 "fault_domain": fault_domain,
                 "provider": provider,
                 "status": status,
@@ -730,7 +730,7 @@ class AsyncRawErrorGroupsClient:
         environment: typing.Optional[str] = OMIT,
         granularity: typing.Optional[ErrorTimeSeriesRequestGranularity] = OMIT,
         group_by: typing.Optional[ErrorTimeSeriesRequestGroupBy] = OMIT,
-        error_class: typing.Optional[ErrorClass] = OMIT,
+        error_code: typing.Optional[ErrorCode] = OMIT,
         fault_domain: typing.Optional[ErrorTimeSeriesRequestFaultDomain] = OMIT,
         provider: typing.Optional[str] = OMIT,
         status: typing.Optional[int] = OMIT,
@@ -738,7 +738,7 @@ class AsyncRawErrorGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ErrorTimeSeries]:
         """
-        Returns failed spans per time bucket, split by a field such as error class, provider or error group. Reads spans directly, so range edges are exact.
+        Returns failed spans per time bucket, split by a field such as error code, provider or error group. Reads spans directly, so range edges are exact.
 
         Parameters
         ----------
@@ -757,8 +757,8 @@ class AsyncRawErrorGroupsClient:
         group_by : typing.Optional[ErrorTimeSeriesRequestGroupBy]
             Field to group by. `issue` groups by error group fingerprint, `provider` by provider ID, and `status` by HTTP status code.
 
-        error_class : typing.Optional[ErrorClass]
-            Only this error class. For several values or `is not`, use `filters`.
+        error_code : typing.Optional[ErrorCode]
+            Only this error code. For several values or `is not`, use `filters`.
 
         fault_domain : typing.Optional[ErrorTimeSeriesRequestFaultDomain]
             Only errors with this fault. `none` selects client cancellations.
@@ -788,7 +788,7 @@ class AsyncRawErrorGroupsClient:
                 "environment": environment,
                 "granularity": granularity,
                 "group_by": group_by,
-                "error_class": error_class,
+                "error_code": error_code,
                 "fault_domain": fault_domain,
                 "provider": provider,
                 "status": status,
@@ -858,7 +858,7 @@ class AsyncRawErrorGroupsClient:
         end_time: typing.Optional[dt.datetime] = OMIT,
         environment: typing.Optional[str] = OMIT,
         limit: typing.Optional[int] = OMIT,
-        error_class: typing.Optional[ErrorClass] = OMIT,
+        error_code: typing.Optional[ErrorCode] = OMIT,
         fault_domain: typing.Optional[ErrorBreakdownRequestFaultDomain] = OMIT,
         provider: typing.Optional[str] = OMIT,
         status: typing.Optional[int] = OMIT,
@@ -866,7 +866,7 @@ class AsyncRawErrorGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ErrorBreakdown]:
         """
-        Splits failed spans by a field, such as model or customer. The signals panel narrows by a group's `error_class`, `provider` and `status` for its "Errors by model" and "Errors by customer" splits; groups that differ only by endpoint count together.
+        Splits failed spans by a field, such as model or customer. The signals panel narrows by a group's `error_code`, `provider` and `status` for its "Errors by model" and "Errors by customer" splits; groups that differ only by endpoint count together.
 
         Parameters
         ----------
@@ -885,8 +885,8 @@ class AsyncRawErrorGroupsClient:
         limit : typing.Optional[int]
             Maximum groups to return. Values above 100 are capped at 100.
 
-        error_class : typing.Optional[ErrorClass]
-            Only this error class. For several values or `is not`, use `filters`.
+        error_code : typing.Optional[ErrorCode]
+            Only this error code. For several values or `is not`, use `filters`.
 
         fault_domain : typing.Optional[ErrorBreakdownRequestFaultDomain]
             Only errors with this fault. `none` selects client cancellations.
@@ -916,7 +916,7 @@ class AsyncRawErrorGroupsClient:
                 "end_time": end_time,
                 "environment": environment,
                 "limit": limit,
-                "error_class": error_class,
+                "error_code": error_code,
                 "fault_domain": fault_domain,
                 "provider": provider,
                 "status": status,
@@ -994,7 +994,7 @@ class AsyncRawErrorGroupsClient:
         Parameters
         ----------
         fingerprint : str
-            Error group fingerprint from List error groups: 16 uppercase hex characters, case-sensitive.
+            Error group fingerprint from List error groups: an uppercase hex string of up to 16 characters, case-sensitive.
 
         start_time : typing.Optional[dt.datetime]
             Start of the range, ISO 8601. A time without an offset is read as UTC. Defaults to 7 days ago, which is also used if the value can't be parsed.
@@ -1087,12 +1087,12 @@ class AsyncRawErrorGroupsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ErrorGroupResolution]:
         """
-        Sets an error group's triage state to `resolved`, `ignored` or `unresolved`. The state is saved per organization and fingerprint, and List error groups returns it as `resolution`.
+        Sets an error group's triage state to `resolved`, `ignored` or `unresolved`. The state is saved per project and fingerprint, and List error groups returns it as `resolution`.
 
         Parameters
         ----------
         fingerprint : str
-            Error group fingerprint from List error groups: 16 uppercase hex characters, case-sensitive.
+            Error group fingerprint from List error groups: an uppercase hex string of up to 16 characters, case-sensitive.
 
         status : ErrorResolutionStatus
             `resolved`, `ignored`, or `unresolved` to reopen.

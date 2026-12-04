@@ -26,7 +26,7 @@ class ErrorIncident(UniversalBaseModel):
 
     title: str = pydantic.Field()
     """
-    Main error class and environment, in words.
+    Main error code and environment, in words.
     """
 
     environment: str
@@ -76,14 +76,14 @@ class ErrorIncident(UniversalBaseModel):
     Minutes that tripped the detector.
     """
 
-    error_class_breakdown: typing.Dict[str, int] = pydantic.Field()
+    error_code_breakdown: typing.Dict[str, int] = pydantic.Field()
     """
-    Failed requests per error class.
+    Failed requests per error code.
     """
 
-    dominant_error_class: str = pydantic.Field()
+    dominant_error_code: str = pydantic.Field()
     """
-    Most common error class.
+    Most common error code.
     """
 
     dominant_fingerprint: typing.Optional[str] = pydantic.Field(default=None)

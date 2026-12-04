@@ -4,9 +4,8 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .error_class import ErrorClass
+from .error_code import ErrorCode
 from .error_fault_domain import ErrorFaultDomain
-from .error_group_level import ErrorGroupLevel
 from .error_resolution_status import ErrorResolutionStatus
 
 
@@ -17,21 +16,16 @@ class ErrorGroup(UniversalBaseModel):
 
     fingerprint: str = pydantic.Field()
     """
-    Error group ID: a hash of error class, provider, endpoint and status code. 16 uppercase hex characters.
+    Error group ID: a hash of fault domain, error code, provider, endpoint and status code. An uppercase hex string of up to 16 characters.
     """
 
     title: str = pydantic.Field()
     """
-    Readable name: error class, provider and endpoint, and status code.
+    Readable name: error code, provider and endpoint, and status code.
     """
 
-    error_class: ErrorClass
+    error_code: ErrorCode
     fault_domain: ErrorFaultDomain
-    level: ErrorGroupLevel = pydantic.Field()
-    """
-    Respan's ops alert level for the error class: `ops_page` for errors Respan pages its on-call for, `ops_log` for the rest, `none` for cancellations.
-    """
-
     provider: str = pydantic.Field()
     """
     Provider ID.
